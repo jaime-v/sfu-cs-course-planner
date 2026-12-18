@@ -68,6 +68,7 @@ function Dashboard() {
     try {
       await logoutUser();
       clearCurrentUser();
+      navigate("/login");
     } catch (error) {
       console.error("Error logging out", error);
     } finally {
