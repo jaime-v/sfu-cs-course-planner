@@ -14,10 +14,9 @@ const getErrorMessage = async (
   response: Response,
   fallbackErrorMessage: string,
 ): Promise<string> => {
-  const responseBody: AuthErrorResponse = await response
-    .json()
-    .catch(() => null);
-  return responseBody?.error ?? fallbackErrorMessage;
+  const responseBody: AuthErrorResponse = await response.json();
+  const errorDetail = responseBody.detail[0];
+  return errorDetail?.msg ?? fallbackErrorMessage;
 };
 
 const sendAuthenticationRequest = async (
