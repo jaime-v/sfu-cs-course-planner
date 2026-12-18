@@ -5,6 +5,12 @@
   --text-col: #243129;
   --subtext-col: #808a84;
   --border-col: #e5e9e5;
+  --outline-col: #d5a29e;
+  --primary-col: #a6192e;
+  --primary-col-dark: #891426;
+  --error-col: #a33b3b;
+  --error-background-col: #fceeee;
+  --toggle-pass-col: #9b4c48;
 }
 
 .page {
@@ -71,7 +77,7 @@
 }
 
 .input_field input:focus {
-  outline: 2px solid #d5a29e;
+  outline: 2px solid var(--outline-col);
   outline-offset: 2px;
 }
 
@@ -88,7 +94,7 @@
 .toggle_password {
   border: 0;
   background: transparent;
-  color: #9b4c48;
+  color: var(--toggle-pass-col);
   cursor: pointer;
 }
 
@@ -97,7 +103,7 @@
   padding: 13px;
   border: 0;
   border-radius: 7px;
-  background-color: #a6192e;
+  background-color: var(--primary-col);
   color: #ffffff;
   font: inherit;
   font-weight: 600;
@@ -105,7 +111,7 @@
 }
 
 .submit_button:hover {
-  background-color: #891426;
+  background-color: var(--primary-col-dark);
 }
 
 .submit_button:disabled {
@@ -117,20 +123,20 @@
   margin-bottom: 18px;
   padding: 12px;
   border-radius: 7px;
-  background-color: #fceeee;
-  color: #a33b3b;
+  background-color: var(--error-background-col);
+  color: var(--error-col);
   font-size: 13px;
 }
 
 .footer {
   margin: 24px 0 0;
-  color: #808a84;
+  color: var(--subtext-col);
   font-size: 13px;
   text-align: center;
 }
 
 .footer_link {
-  color: #a6192e;
+  color: var(--primary-col);
   font-weight: 600;
   text-decoration: none;
 }
