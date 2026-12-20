@@ -4,6 +4,8 @@ import { useState, type SyntheticEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import styles from "./SignUp.module.css";
 
+const MINIMUM_PASSWORD_LENGTH = 8;
+
 export const SignUp = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -29,6 +31,13 @@ export const SignUp = () => {
 
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
+      return;
+    }
+
+    if (password.length < MINIMUM_PASSWORD_LENGTH) {
+      setError(
+        `Password must be at least ${MINIMUM_PASSWORD_LENGTH} characters long.`,
+      );
       return;
     }
 
