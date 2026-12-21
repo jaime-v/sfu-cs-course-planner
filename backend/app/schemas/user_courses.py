@@ -30,8 +30,6 @@ class UserCourseResponse(BaseModel):
                               populate_by_name=True)
 
     id: int
-    user_id: int
-    course_id: int
     course: CourseSummary
     status: Status
     grade: Grade | None = None
