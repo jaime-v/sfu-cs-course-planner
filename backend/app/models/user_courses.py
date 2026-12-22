@@ -16,7 +16,7 @@ class UserCourse(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", onDelete="CASCADE")
+        ForeignKey("users.id", ondelete="CASCADE")
     )
 
     course_id: Mapped[int] = mapped_column(
