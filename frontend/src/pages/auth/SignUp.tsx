@@ -3,6 +3,7 @@ import { cleanString } from "#utils/strings";
 import { useState, type SyntheticEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import styles from "./SignUp.module.css";
+import { useAuth } from "#contexts/AuthContext";
 
 const MINIMUM_PASSWORD_LENGTH = 8;
 
@@ -17,6 +18,7 @@ export const SignUp = () => {
   const [showConfirmPassword, setShowConfirmPassword] =
     useState<boolean>(false);
   const navigate = useNavigate();
+  const { refreshCurrentUser } = useAuth();
 
   const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
@@ -48,11 +50,11 @@ export const SignUp = () => {
         password,
         username: cleanUsername,
       });
+      await refreshCurrentUser();
 
-      // TODO: Temporarily navigates to login, replace with actual page later
-      navigate("/login");
+      navigate("/");
     } catch (error) {
-      setError("Error signing up");
+      setError(error instanceof Error ? error.message : "Error signing up");
       console.error(error);
     } finally {
       setIsSubmitting(false);
@@ -66,7 +68,11 @@ export const SignUp = () => {
           <h1>Welcome</h1>
           <p>Create an account</p>
         </header>
-        {error !== "" && <div className={styles.error}>{error}</div>}
+        {error !== "" && (
+          <div role="alert" className={styles.error}>
+            {error}
+          </div>
+        )}
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.input_field}>
             <label htmlFor="email-input">Email</label>
@@ -110,6 +116,7 @@ export const SignUp = () => {
                   setPassword(e.target.value);
                 }}
                 required
+                autoComplete="new-password"
               />
               <button
                 type="button"
@@ -124,7 +131,7 @@ export const SignUp = () => {
           </div>
 
           <div className={styles.input_field}>
-            <label htmlFor="password-input">Confirm password</label>
+            <label htmlFor="confirm-password-input">Confirm password</label>
             <div className={styles.password_field}>
               <input
                 id="confirm-password-input"
@@ -135,6 +142,7 @@ export const SignUp = () => {
                   setConfirmPassword(e.target.value);
                 }}
                 required
+                autoComplete="new-password"
               />
               <button
                 type="button"

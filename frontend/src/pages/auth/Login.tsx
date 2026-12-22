@@ -29,10 +29,9 @@ export const Login = () => {
       await loginUser({ email: cleanEmail, password });
       await refreshCurrentUser();
 
-      // TODO: Temporarily navigates to placeholder, replace with actual page later
-      navigate("/placeholder");
+      navigate("/");
     } catch (error) {
-      setError("Error logging in");
+      setError(error instanceof Error ? error.message : "Error logging in");
       console.error(error);
     } finally {
       setIsSubmitting(false);
@@ -46,7 +45,11 @@ export const Login = () => {
           <h1>Welcome back</h1>
           <p>Log in to your account</p>
         </header>
-        {error !== "" && <div className={styles.error}>{error}</div>}
+        {error !== "" && (
+          <div role="alert" className={styles.error}>
+            {error}
+          </div>
+        )}
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.input_field}>
             <label htmlFor="email-input">Email</label>
