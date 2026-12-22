@@ -24,7 +24,7 @@ router = APIRouter(
 def get_user_courses(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> list[UserCourseResponse]:
+):
     records = (
         select(UserCourse)
         .options(joinedload(UserCourse.course))
@@ -41,7 +41,7 @@ def upsert_user_course(
     payload: UserCourseUpdate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> UserCourseResponse:
+):
     # Verify the course exists
     course = db.get(Course, course_id)
     if course is None:
