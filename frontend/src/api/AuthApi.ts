@@ -14,9 +14,13 @@ const getErrorMessage = async (
   response: Response,
   fallbackErrorMessage: string,
 ): Promise<string> => {
-  const responseBody: AuthErrorResponse = await response.json();
-  const errorDetail = responseBody.detail[0];
-  return errorDetail?.msg ?? fallbackErrorMessage;
+  const body: AuthErrorResponse | null = await response
+    .json()
+    .catch(() => null);
+  const detail = body?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+  return fallbackErrorMessage;
 };
 
 const sendAuthenticationRequest = async (
