@@ -24,9 +24,9 @@ export const SignUp = () => {
     e.preventDefault();
     setError("");
     const cleanEmail = cleanString(email);
-    const cleanUsername = cleanString(username);
+    const trimmedUsername = username.trim();
 
-    if (cleanEmail === "" || password === "" || cleanUsername === "") {
+    if (cleanEmail === "" || password === "" || trimmedUsername === "") {
       setError("Please enter email, username, and password.");
       return;
     }
@@ -48,7 +48,7 @@ export const SignUp = () => {
       await signUpUser({
         email: cleanEmail,
         password,
-        username: cleanUsername,
+        username: trimmedUsername,
       });
       await refreshCurrentUser();
 
